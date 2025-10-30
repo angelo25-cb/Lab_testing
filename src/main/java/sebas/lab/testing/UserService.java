@@ -1,26 +1,15 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-package sebas.mavenproject1;
+package sebas.lab.testing;
 
-/**
- *
- * @author jacks
- */
 public class UserService {
+    private final UserRepository userRepository;
 
-    private UserRepository repository;
-
-    public UserService(UserRepository repository) {
-        this.repository = repository;
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
     }
 
-    public String getUserName(String id) {
-        User user = repository.findById(id);
-        if (user == null) {
-            throw new IllegalArgumentException("User not found");
-        }
+    public String getUserName(String userId) {
+        User user = userRepository.findById(userId);
+        if (user == null) throw new IllegalArgumentException("User not found");
         return user.getName();
     }
 }
